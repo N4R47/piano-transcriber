@@ -1,7 +1,7 @@
 # Next Steps
 
 **Last updated:** 2026-11-28  
-**Current state:** `v0.1.0` is published on GitHub (`https://github.com/ArrayIndexOOB/piano-transcriber`, branch `main` at `b212e9a54081bf0037540c4461d4482c01ad681d`, tag `refs/tags/v0.1.0`).
+**Current state:** `v0.1.0` is published on GitHub (`https://github.com/N4R47/piano-transcriber`, branch `main` at `b212e9a54081bf0037540c4461d4482c01ad681d`, tag `refs/tags/v0.1.0`).
 
 ---
 
@@ -10,8 +10,8 @@
 - [x] Finalized WAV + FLAC + NumPy input support and container validation (`b212e9a`).
 - [x] Verified full test suite (`20 passed`), `pip check`, and wheel/sdist builds.
 - [x] Audited `main` and `master` Git history for private assets (`0` leaks).
-- [x] Connected `origin` (`https://github.com/ArrayIndexOOB/piano-transcriber.git`) and pushed `main`.
-- [x] Created `v0.1.0` tag (`refs/tags/v0.1.0` at `b212e9a54081bf0037540c4461d4482c01ad681d`) and published the `v0.1.0` GitHub Release (`https://github.com/ArrayIndexOOB/piano-transcriber/releases/tag/v0.1.0`, verified HTTP `200` and `/releases/tags/v0.1.0` API).
+- [x] Connected `origin` (`https://github.com/N4R47/piano-transcriber.git`) and pushed `main`.
+- [x] Created `v0.1.0` tag (`refs/tags/v0.1.0` at `b212e9a54081bf0037540c4461d4482c01ad681d`) and published the `v0.1.0` GitHub Release (`https://github.com/N4R47/piano-transcriber/releases/tag/v0.1.0`, verified HTTP `200` and `/releases/tags/v0.1.0` API).
 
 ---
 

@@ -54,7 +54,7 @@ Standard .mid file (optional)
 - **Windows directory junction:** `C:\Users\narat\Workspaces\youtube-piano-midi` points to `C:\Users\narat\Workspaces\piano-transcriber` and is preserved intentionally for Antigravity chat history continuity. Both paths refer to the same files on disk.
 - **Python & PyTorch:** Python `>=3.11` (developed on Python `3.13.15` in local `.venv` with CUDA-enabled `torch>=2.6.0` and `NVIDIA GeForce RTX 3050 Laptop GPU`, `4096 MiB` VRAM).
 - **Git branches:**
-  - `main`: Clean public release branch (`origin/main` at `https://github.com/ArrayIndexOOB/piano-transcriber.git`).
+  - `main`: Clean public release branch (`origin/main` at `https://github.com/N4R47/piano-transcriber.git`).
   - `master`: Local-only historical prototype branch (`7` commits for an earlier `yt-dlp` script). Never push `master` to `origin`.
 - **Git auth note:** `git ls-remote` works without auth on the public repo, while `git push` uses Git Credential Manager (`manager`) and must be run in an interactive terminal when credentials are needed.
 
