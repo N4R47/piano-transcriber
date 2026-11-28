@@ -1,6 +1,6 @@
 # PianoTranscriber (`piano_transcriber`)
 
-A reusable Python library for **Piano Note and Sustain Pedal Transcription** powered by ByteDance's pretrained `Note_pedal` CRNN model. It converts local piano audio files (`.mp3`, `.wav`, `.flac`, etc.) or NumPy waveforms into structured note/pedal events and standard MIDI files—without requiring `PianoTrans.exe` or a standalone desktop application.
+A reusable Python library for **Piano Note and Sustain Pedal Transcription** powered by ByteDance's pretrained `Note_pedal` CRNN model. It transcribes local `.wav` or `.flac` piano audio files or NumPy waveforms into structured note/pedal events and standard MIDI files—without requiring `PianoTrans.exe`, FFmpeg, or a standalone desktop application.
 
 > **Status:** Local package readiness (not yet published to PyPI).
 
@@ -10,7 +10,7 @@ A reusable Python library for **Piano Note and Sustain Pedal Transcription** pow
 
 - **Joint Note & Sustain Pedal Transcription:** Predicts piano note pitch (`21–108`), onset/offset times, velocity (`1–127`), and sustain pedal (`CC 64`) activation/release intervals.
 - **Structured Python Results:** Returns typed `TranscriptionResult`, `NoteEvent`, and `PedalEvent` objects alongside optional `.mid` export (`result.save_midi(...)`).
-- **Audio Format Support:** Accepts local audio files (`.mp3`, `.wav`, `.flac`, etc. decoded via `librosa` / `soundfile` / FFmpeg) as well as 1D/2D NumPy waveforms.
+- **Audio Input Support:** Accepts local `.wav` and `.flac` files (decoded via `soundfile` / `librosa`, with no FFmpeg required) as well as 1D/2D NumPy waveforms.
 - **CUDA & CPU Execution:** Supports `device="auto"`, `"cuda"`, or `"cpu"`, reusing a single loaded model instance across multiple `transcribe()` calls.
 - **Safe Checkpoint Management:** Automatically downloads and caches the pretrained Zenodo `Note_pedal` checkpoint (~164 MiB) with byte-size and MD5 verification, loading via `torch.load(..., weights_only=True)`.
 - **Compatibility Fixes Included:** Fixes upstream trailing-padding frame retention, clamps MIDI velocities to `1–127`, and captures frame-0 and end-of-audio sustain pedal events (configurable via `TranscriptionConfig`).
@@ -21,7 +21,7 @@ A reusable Python library for **Piano Note and Sustain Pedal Transcription** pow
 
 - **Piano-focused:** Designed for solo piano recordings; non-piano instruments in mixed audio may produce false-positive notes.
 - **Sustain pedal only:** The pretrained `Note_pedal` model detects sustain/damper pedal (`CC 64`) only; una corda (soft) and sostenuto pedals are not modeled.
-- **FFmpeg required for MP3:** Decoding compressed formats like `.mp3` requires `ffmpeg` on `PATH` (e.g., via `winget install Gyan.FFmpeg` on Windows).
+- **WAV, FLAC, and NumPy inputs only:** `.mp3`, `.ogg`, `.m4a`, and other compressed formats are **not** supported, and FFmpeg is **not** required. Audio downloading and format conversion are external responsibilities—callers must provide an already-decoded `.wav` or `.flac` file or NumPy waveform.
 - **MIDI export quantization:** MIDI export uses 384 PPQ at 120 BPM (`768` ticks/s, ~1.3 ms resolution) and binary sustain values (`127`/`0`).
 
 ---
@@ -30,7 +30,6 @@ A reusable Python library for **Piano Note and Sustain Pedal Transcription** pow
 
 ### Prerequisites
 - Python **3.11+**
-- **FFmpeg** on `PATH` for compressed audio formats (`.mp3`, `.m4a`, etc.)
 
 ### 1. CUDA Installation (Recommended for NVIDIA GPUs)
 
@@ -59,7 +58,7 @@ pip install .
 from piano_transcriber import PianoTranscriber
 
 transcriber = PianoTranscriber(device="auto")
-result = transcriber.transcribe("song.mp3")
+result = transcriber.transcribe("song.wav")
 
 print(f"Notes: {len(result.notes)}, Pedals: {len(result.pedals)}")
 result.save_midi("song.mid")
@@ -68,7 +67,7 @@ result.save_midi("song.mid")
 You can also export directly during `transcribe()`:
 
 ```python
-result = transcriber.transcribe("song.mp3", output="song.mid")
+result = transcriber.transcribe("song.wav", output="song.mid")
 ```
 
 ### NumPy Array Input
@@ -131,7 +130,7 @@ If absent (and `auto_download=True`), it downloads the ~164 MiB checkpoint from 
 
 ## Troubleshooting
 
-- **`AudioLoadError` on `.mp3` files:** Ensure `ffmpeg` is installed and available on your system `PATH`.
+- **`AudioLoadError` on input files:** Ensure the path points to a readable, non-empty `.wav` or `.flac` file. MP3, OGG, M4A, and other unsupported formats are rejected; convert audio to `.wav` or `.flac` (or pass a NumPy waveform) before calling `transcribe()`.
 - **`InferenceError: CUDA device requested, but torch.cuda.is_available() is False`:** Verify you installed a CUDA-enabled `torch` wheel matching your NVIDIA driver, or use `device="auto"` / `device="cpu"`.
 - **Out of GPU memory (4 GB VRAM):** Close GPU-heavy background apps, reduce `TranscriptionConfig(segment_samples=16000 * 4)`, or use `device="cpu"`.
 - **`CheckpointError` on download/verification:** Delete any partial file in `~/.cache/piano_transcriber/` and retry, or pass a verified local `checkpoint_path`.

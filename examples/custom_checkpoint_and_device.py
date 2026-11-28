@@ -13,7 +13,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "audio_path",
         type=Path,
-        help="Path to the input audio file (e.g. .mp3, .wav, .flac).",
+        help="Path to a WAV or FLAC audio file.",
     )
     parser.add_argument(
         "--checkpoint",

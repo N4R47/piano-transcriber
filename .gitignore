@@ -10,6 +10,8 @@ dist/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.coverage
+htmlcov/
 
 # Private audio test assets
 *.mp3
@@ -23,13 +25,9 @@ dist/
 *.pt
 *.ckpt
 
-# Private regression baselines derived from YouTube audio
-/poc/output/audio_10s_cpu.mid
-/poc/output/audio_10s_cuda.mid
-/poc/output/audio_full_cuda.mid
-
-# Generated example MIDI files
-/examples/*.mid
+# Generated MIDI files
+*.mid
+*.midi
 
 # OS files
 .DS_Store

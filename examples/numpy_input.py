@@ -1,16 +1,11 @@
 """Example: transcribe an in-memory NumPy waveform."""
 
-from pathlib import Path
 import numpy as np
 from piano_transcriber import PianoTranscriber
 
-ROOT = Path(__file__).resolve().parent.parent
-CHECKPOINT_PATH = ROOT / "poc" / "models" / "CRNN_note_F1=0.9677_pedal_F1=0.9186.pth"
-
 
 def main() -> None:
-    ckpt = CHECKPOINT_PATH if CHECKPOINT_PATH.is_file() else None
-    transcriber = PianoTranscriber(device="cpu", checkpoint_path=ckpt)
+    transcriber = PianoTranscriber(device="cpu")
 
     # 2.0 seconds of a 440 Hz sine wave at 44.1 kHz
     sr = 44100

@@ -12,7 +12,7 @@ from piano_transcription_inference.utilities import write_events_to_midi
 
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
-DEFAULT_AUDIO = ROOT_DIR / "output" / "audio.mp3"
+DEFAULT_AUDIO = ROOT_DIR / "output" / "audio.wav"
 DEFAULT_CHECKPOINT = (
     Path(__file__).resolve().parent
     / "models"

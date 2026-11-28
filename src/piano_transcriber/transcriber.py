@@ -98,7 +98,7 @@ class PianoTranscriber:
         output: str | Path | None = None,
         return_raw_output: bool = False,
     ) -> TranscriptionResult:
-        """Transcribe a local audio file or waveform into note and sustain pedal events."""
+        """Transcribe a local WAV/FLAC file or NumPy waveform into note and sustain pedal events."""
         waveform, actual_duration = load_audio_waveform(
             audio,
             sample_rate=sample_rate,

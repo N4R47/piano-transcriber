@@ -54,6 +54,6 @@ SOFTWARE.
 
 ---
 
-## 4. Other Runtime Dependencies & External Tools
+## 4. Other Runtime Dependencies
 
-`piano-transcriber` declares standard Python dependencies (`torch`, `torchlibrosa`, `librosa`, `mido`, `audioread`, `requests`) installed separately by the user's package manager, and relies on an external system `ffmpeg` binary (not bundled) for decoding compressed audio formats such as `.mp3`. Each dependency and external tool remains subject to its own respective license.
+`piano-transcriber` declares standard Python dependencies (`torch`, `piano-transcription-inference`, `torchlibrosa`, `librosa`, `soundfile`, `mido`, `audioread`, `requests`) installed separately by the user's package manager. Each dependency remains subject to its own respective license.

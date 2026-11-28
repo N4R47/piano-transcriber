@@ -4,10 +4,37 @@ from pathlib import Path
 
 import librosa
 import numpy as np
+import soundfile as sf
 
 from .exceptions import AudioLoadError
 
 MODEL_SAMPLE_RATE = 16000
+SUPPORTED_FILE_FORMATS: dict[str, str] = {
+    ".wav": "WAV",
+    ".flac": "FLAC",
+}
+
+
+def _validate_audio_file(audio_path: Path) -> None:
+    ext = audio_path.suffix.lower()
+    expected_format = SUPPORTED_FILE_FORMATS.get(ext)
+    if expected_format is None:
+        raise AudioLoadError(
+            f"Unsupported audio file extension {audio_path.suffix!r} for {audio_path}: "
+            "only WAV (.wav) and FLAC (.flac) files are accepted."
+        )
+    try:
+        info = sf.info(str(audio_path))
+    except Exception as exc:
+        raise AudioLoadError(
+            f"Invalid or unreadable {expected_format} file {audio_path}: "
+            f"only WAV (.wav) and FLAC (.flac) files are accepted ({exc})."
+        ) from exc
+    if info.format != expected_format:
+        raise AudioLoadError(
+            f"Audio container format {info.format!r} does not match extension {ext!r} "
+            f"in {audio_path}: only WAV (.wav) and FLAC (.flac) files are accepted."
+        )
 
 
 def load_audio_waveform(
@@ -16,7 +43,7 @@ def load_audio_waveform(
     sample_rate: int | None = None,
     duration: float | None = None,
 ) -> tuple[np.ndarray, float]:
-    """Load and normalize audio to a 1D float32 mono waveform at 16 kHz.
+    """Load and normalize a WAV/FLAC file or NumPy array to a 1D float32 mono waveform at 16 kHz.
 
     Returns:
         (waveform, actual_duration_seconds)
@@ -25,6 +52,7 @@ def load_audio_waveform(
         audio_path = Path(audio)
         if not audio_path.is_file():
             raise AudioLoadError(f"Audio file not found: {audio_path}")
+        _validate_audio_file(audio_path)
         try:
             waveform, sr = librosa.load(
                 str(audio_path),
